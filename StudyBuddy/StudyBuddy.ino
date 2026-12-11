@@ -1,4 +1,4 @@
-// ===== Study Buddy v3: sensors + RGB + buzzer + OLED + servos =====
+// ===== Study Buddy v4: sensors + RGB + buzzer + OLED + servos + JSON for Node-RED =====
 #include <Wire.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
@@ -188,7 +188,6 @@ void setup() {
 
   oledOk = display.begin(SSD1306_SWITCHCAPVCC, 0x3C);
   if (oledOk) Wire.setClock(400000);
-  else Serial.println(F("OLED not found!"));
 
   beep(2, 100);
   waveArm(1);     // привітання 👋
@@ -298,22 +297,22 @@ void loop() {
     drawFace(now);
   }
 
-  // ===== 11. Serial Monitor =====
+  // ===== 11. дані для Node-RED (JSON) =====
   if (now - lastPrint >= 500) {
     lastPrint = now;
-    unsigned long shown = (mode == IDLE) ? focusLength : timeLeft;
-    unsigned long secs = shown / 1000;
-    Serial.print(F("Mode: "));
+    Serial.print(F("{\"mode\":\""));
     if (mode == IDLE) Serial.print(F("IDLE"));
     else if (mode == FOCUS) Serial.print(paused ? F("PAUSE") : F("FOCUS"));
     else Serial.print(F("BREAK"));
-    Serial.print(F(" | Time: ")); Serial.print(secs / 60); Serial.print(F(":"));
-    if (secs % 60 < 10) Serial.print(F("0"));
-    Serial.print(secs % 60);
-    Serial.print(F(" | Dist: ")); Serial.print(distance);
-    Serial.print(F(" | Light: ")); Serial.print(lightValue);
-    if (tooDark) Serial.print(F(" (DARK)"));
-    Serial.println(isAway ? F(" | AWAY") : F(" | AT DESK"));
+    Serial.print(F("\",\"left\":"));    Serial.print((mode == IDLE ? focusLength : timeLeft) / 1000);
+    Serial.print(F(",\"focusMin\":"));  Serial.print(focusLength / 60000);
+    Serial.print(F(",\"dist\":"));      Serial.print(distance);
+    Serial.print(F(",\"light\":"));     Serial.print(lightValue);
+    Serial.print(F(",\"away\":"));      Serial.print(isAway ? 1 : 0);
+    Serial.print(F(",\"dark\":"));      Serial.print(tooDark ? 1 : 0);
+    Serial.print(F(",\"desk\":"));      Serial.print(deskDistance);
+    Serial.print(F(",\"darkTh\":"));    Serial.print(darkThreshold);
+    Serial.println(F("}"));
   }
 
   delay(50);
