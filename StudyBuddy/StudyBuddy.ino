@@ -1,17 +1,23 @@
-// ===== Study Buddy v1: RGB LED + buzzer =====
+// ===== Study Buddy v2: RGB LED + buzzer + OLED-обличчя + скасування фокусу =====
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+Adafruit_SSD1306 display(128, 64, &Wire, -1);
+bool oledOk = false;
 
 // ----- піни -----
 int trigPin = 9;  int echoPin = 10;
 int bluePin = 3;  int greenPin = 5;  int redPin = 6;
 int buzzerPin = 4;
 int ldrPin = A0;  int joyXPin = A1;  int joyYPin = A2;  int joyButtonPin = 2;
+// OLED: SDA = A4, SCL = A5
 
 // ----- налаштування -----
-int deskDistance = 90;                 // ближче за 90 см = ти за столом
-unsigned long graceTime = 15000;       // 15 с без тебе = "пішла"
-unsigned long breakLength = 20000;     // ТЕСТ: перерва 20 с (потім 5*60000UL)
-int darkThreshold = 600;               // нижче 600 = темно
-unsigned long darkGrace = 5000;        // темно 5 с = попередження
+int deskDistance = 90;
+unsigned long graceTime = 15000;
+unsigned long breakLength = 20000;     // ТЕСТ: 20 с (потім 5*60000UL)
+int darkThreshold = 600;
+unsigned long darkGrace = 5000;
 unsigned long focusOptions[] = {60000UL, 15 * 60000UL, 25 * 60000UL, 45 * 60000UL};
 int optionIndex = 0;
 unsigned long focusLength = 60000UL;
@@ -22,15 +28,16 @@ int mode = IDLE;
 bool paused = false;
 unsigned long timeLeft = 0;
 
-// ----- допоміжні змінні -----
+// ----- допоміжні -----
 unsigned long lastLoop = 0;  int lastButton = HIGH;
 bool joyCentered = true;     unsigned long changedTime = 0;
 unsigned long lastSeenTime = 0;    bool isAway = false;  bool wasAway = false;
 unsigned long lastBrightTime = 0;  bool tooDark = false; bool wasDark = false;
-unsigned long lastPrint = 0;
+unsigned long lastPrint = 0;  unsigned long lastDraw = 0;
+unsigned long pressStart = 0;  int pressMode = IDLE;  bool longDone = false;
 long duration; int distance; int lightValue; int joyX; int joyY; int joyButton;
 
-// ----- пищалка (не зупиняє програму) -----
+// ----- пищалка -----
 int beepsLeft = 0;  unsigned long beepLen = 0;
 bool buzzerOn = false;  unsigned long beepTime = 0;
 
@@ -52,13 +59,84 @@ void setColor(int r, int g, int b) {
   digitalWrite(redPin, r);  digitalWrite(greenPin, g);  digitalWrite(bluePin, b);
 }
 
+// ===== малювання обличчя =====
+void drawTop(const char* label, unsigned long ms) {
+  display.setTextSize(1);  display.setCursor(0, 4);  display.print(label);
+  unsigned long secs = ms / 1000;
+  char buf[6];
+  sprintf(buf, "%2lu:%02lu", secs / 60, secs % 60);
+  display.setTextSize(2);  display.setCursor(68, 0);  display.print(buf);
+}
+
+void drawMsg(const char* msg) {
+  display.setTextSize(2);
+  int w = strlen(msg) * 12;
+  display.setCursor((128 - w) / 2, 0);
+  display.print(msg);
+}
+
+void eyes(int h, int dx) {
+  int r = (h / 2 < 6) ? h / 2 : 6;
+  display.fillRoundRect(36 + dx, 36 - h / 2, 18, h, r, SSD1306_WHITE);
+  display.fillRoundRect(74 + dx, 36 - h / 2, 18, h, r, SSD1306_WHITE);
+}
+
+void happyEyes() {
+  for (int x = 36; x <= 74; x += 38) {
+    display.drawLine(x, 40, x + 9, 30, SSD1306_WHITE);
+    display.drawLine(x + 9, 30, x + 18, 40, SSD1306_WHITE);
+  }
+}
+
+void smile() {
+  display.drawLine(50, 54, 54, 58, SSD1306_WHITE);
+  display.drawLine(54, 58, 74, 58, SSD1306_WHITE);
+  display.drawLine(74, 58, 78, 54, SSD1306_WHITE);
+}
+void flatMouth() { display.drawLine(56, 56, 72, 56, SSD1306_WHITE); }
+void oMouth()    { display.drawCircle(64, 56, 4, SSD1306_WHITE); }
+
+void drawFace(unsigned long now) {
+  display.clearDisplay();
+  display.setTextColor(SSD1306_WHITE);
+  bool blinkNow = (now % 4000 < 150);
+
+  if (mode == IDLE) {
+    drawTop("SET", focusLength);
+    eyes(blinkNow ? 2 : 24, 0);  smile();
+  } else if (mode == FOCUS) {
+    if (paused) {
+      drawTop("PAUSE", timeLeft);
+      eyes(2, 0);  flatMouth();
+    } else if (isAway) {
+      drawMsg("COME BACK!");
+      eyes(20, ((now / 600) % 2) ? -10 : 10);  oMouth();
+    } else if (tooDark) {
+      drawMsg("TOO DARK!");
+      eyes(6, 0);  flatMouth();
+    } else {
+      drawTop("FOCUS", timeLeft);
+      eyes(blinkNow ? 2 : 14, 0);  flatMouth();
+    }
+  } else {
+    drawTop("BREAK", timeLeft);
+    happyEyes();  smile();
+  }
+  display.display();
+}
+
 void setup() {
   Serial.begin(9600);
   pinMode(trigPin, OUTPUT);  pinMode(echoPin, INPUT);
   pinMode(redPin, OUTPUT);   pinMode(greenPin, OUTPUT);  pinMode(bluePin, OUTPUT);
   pinMode(buzzerPin, OUTPUT);
   pinMode(joyButtonPin, INPUT_PULLUP);
-  beep(2, 100);   // привітання "біп-біп"
+
+  oledOk = display.begin(SSD1306_SWITCHCAPVCC, 0x3C);
+  if (oledOk) Wire.setClock(400000);
+  else Serial.println(F("OLED not found!"));
+
+  beep(2, 100);
 }
 
 void loop() {
@@ -66,7 +144,7 @@ void loop() {
   unsigned long passed = now - lastLoop;
   lastLoop = now;
 
-  // ===== 1. читаємо датчики =====
+  // ===== 1. датчики =====
   digitalWrite(trigPin, LOW);  delayMicroseconds(2);
   digitalWrite(trigPin, HIGH); delayMicroseconds(10);
   digitalWrite(trigPin, LOW);
@@ -77,15 +155,15 @@ void loop() {
   joyY = analogRead(joyYPin);
   joyButton = digitalRead(joyButtonPin);
 
-  // ===== 2. ти за столом? =====
+  // ===== 2. за столом? =====
   if (distance > 0 && distance <= deskDistance) lastSeenTime = now;
   isAway = (now - lastSeenTime > graceTime);
 
-  // ===== 3. достатньо світла? =====
+  // ===== 3. світло =====
   if (lightValue >= darkThreshold) lastBrightTime = now;
   tooDark = (now - lastBrightTime > darkGrace);
 
-  // ===== 4. джойстик вгору/вниз = вибір часу (тільки в IDLE) =====
+  // ===== 4. вибір часу джойстиком =====
   if (mode == IDLE && joyCentered) {
     if (joyX > 900) {
       if (optionIndex < 3) optionIndex++;
@@ -98,38 +176,45 @@ void loop() {
   if (joyX > 400 && joyX < 600) joyCentered = true;
   focusLength = focusOptions[optionIndex];
 
-  // ===== 5. кнопка джойстика =====
-  if (joyButton == LOW && lastButton == HIGH) {
-    if (mode == IDLE) {                 // старт фокусу
+  // ===== 5. кнопка =====
+  if (joyButton == LOW && lastButton == HIGH) {     // щойно натиснула
+    pressStart = now;  pressMode = mode;  longDone = false;
+    if (mode == IDLE) {
       mode = FOCUS; timeLeft = focusLength; paused = false; beep(1, 300);
-    } else if (mode == FOCUS) {         // пауза / продовжити
+    } else if (mode == FOCUS) {
       paused = !paused; beep(1, 80);
-    } else if (mode == BREAK_TIME) {    // пропустити перерву
+    } else if (mode == BREAK_TIME) {
       mode = IDLE; timeLeft = 0; beep(1, 80);
     }
+  }
+
+  // тримаєш 2 с під час фокусу = скасувати сесію
+  if (joyButton == LOW && !longDone && pressMode == FOCUS && now - pressStart >= 2000) {
+    mode = IDLE;  timeLeft = 0;  paused = false;  longDone = true;
+    beep(1, 600);
   }
   lastButton = joyButton;
 
   // ===== 6. таймер =====
   if (mode == FOCUS && !paused && !isAway) {
     if (timeLeft > passed) timeLeft -= passed;
-    else { mode = BREAK_TIME; timeLeft = breakLength; beep(3, 150); }   // фокус закінчився
+    else { mode = BREAK_TIME; timeLeft = breakLength; beep(3, 150); }
   } else if (mode == BREAK_TIME) {
     if (timeLeft > passed) timeLeft -= passed;
-    else { mode = IDLE; timeLeft = 0; beep(2, 400); }                   // перерва закінчилась
+    else { mode = IDLE; timeLeft = 0; beep(2, 400); }
   }
 
-  // ===== 7. попередження (пищить ОДИН раз) =====
+  // ===== 7. попередження =====
   bool focusing = (mode == FOCUS && !paused);
-  if (focusing && isAway && !wasAway) beep(2, 100);               // пішла
+  if (focusing && isAway && !wasAway) beep(2, 100);
   wasAway = isAway;
-  if (focusing && !isAway && tooDark && !wasDark) beep(1, 500);   // темно
+  if (focusing && !isAway && tooDark && !wasDark) beep(1, 500);
   wasDark = tooDark;
 
   // ===== 8. RGB LED =====
   bool blink = (now / 250) % 2;
   if (mode == IDLE) {
-    if (now - changedTime < 300) setColor(LOW, LOW, HIGH);   // блимнув синім = змінила час
+    if (now - changedTime < 300) setColor(LOW, LOW, HIGH);
     else setColor(LOW, LOW, LOW);
   } else if (mode == FOCUS) {
     if (paused)       setColor(HIGH, LOW, HIGH);   // фіолетовий = пауза
@@ -142,22 +227,28 @@ void loop() {
 
   updateBuzzer(now);
 
-  // ===== 9. Serial Monitor (раз на пів секунди) =====
+  // ===== 9. OLED =====
+  if (oledOk && now - lastDraw >= 100) {
+    lastDraw = now;
+    drawFace(now);
+  }
+
+  // ===== 10. Serial Monitor =====
   if (now - lastPrint >= 500) {
     lastPrint = now;
     unsigned long shown = (mode == IDLE) ? focusLength : timeLeft;
     unsigned long secs = shown / 1000;
-    Serial.print("Mode: ");
-    if (mode == IDLE) Serial.print("IDLE");
-    else if (mode == FOCUS) Serial.print(paused ? "PAUSE" : "FOCUS");
-    else Serial.print("BREAK");
-    Serial.print(" | Time: "); Serial.print(secs / 60); Serial.print(":");
-    if (secs % 60 < 10) Serial.print("0");
+    Serial.print(F("Mode: "));
+    if (mode == IDLE) Serial.print(F("IDLE"));
+    else if (mode == FOCUS) Serial.print(paused ? F("PAUSE") : F("FOCUS"));
+    else Serial.print(F("BREAK"));
+    Serial.print(F(" | Time: ")); Serial.print(secs / 60); Serial.print(F(":"));
+    if (secs % 60 < 10) Serial.print(F("0"));
     Serial.print(secs % 60);
-    Serial.print(" | Dist: "); Serial.print(distance);
-    Serial.print(" | Light: "); Serial.print(lightValue);
-    if (tooDark) Serial.print(" (DARK)");
-    Serial.println(isAway ? " | AWAY" : " | AT DESK");
+    Serial.print(F(" | Dist: ")); Serial.print(distance);
+    Serial.print(F(" | Light: ")); Serial.print(lightValue);
+    if (tooDark) Serial.print(F(" (DARK)"));
+    Serial.println(isAway ? F(" | AWAY") : F(" | AT DESK"));
   }
 
   delay(50);
