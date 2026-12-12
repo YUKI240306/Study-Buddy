@@ -1,0 +1,868 @@
+[
+    {
+        "id": "2bbf2f929ba42f47",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "d70dc07e409d3255",
+        "type": "serial-port",
+        "name": "",
+        "serialport": "COM3",
+        "serialbaud": "115200",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "\\n",
+        "responsetimeout": "0"
+    },
+    {
+        "id": "c999b98ebf91e8ae",
+        "type": "ui_tab",
+        "name": "Focus",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "fdc45b58030fc374",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-custom",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#8ce6a9",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "reset": false
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#4B7930",
+                    "value": "#8ce6a9",
+                    "edited": true
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#8ce6a9",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#010107",
+                    "edited": true
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#cbf4d8",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#111b3c",
+                    "edited": true
+                },
+                "group-backgroundColor": {
+                    "value": "#111b3c",
+                    "edited": true
+                },
+                "widget-textColor": {
+                    "value": "#111b3c",
+                    "edited": true
+                },
+                "widget-backgroundColor": {
+                    "value": "#8ce6a9",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Study Buddy",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "f0801d461f45c003",
+        "type": "ui_group",
+        "name": "Sensor",
+        "tab": "c999b98ebf91e8ae",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "ae41f9e6f28dcd69",
+        "type": "ui_group",
+        "name": "Timer",
+        "tab": "c999b98ebf91e8ae",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "338b20f6f0362162",
+        "type": "ui_group",
+        "name": "Control",
+        "tab": "c999b98ebf91e8ae",
+        "order": 3,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "ac27107e42edaad1",
+        "type": "ui_group",
+        "name": "Settings",
+        "tab": "c999b98ebf91e8ae",
+        "order": 4,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "4e79dc4d9c6a432f",
+        "type": "ui_tab",
+        "name": "Stats",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "8430b4e944845ac6",
+        "type": "ui_group",
+        "name": "Conclusion",
+        "tab": "4e79dc4d9c6a432f",
+        "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "0f67edd97d26838c",
+        "type": "debug",
+        "z": "2bbf2f929ba42f47",
+        "name": "debug 1",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 600,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "260a9c9e67c0a0b6",
+        "type": "serial in",
+        "z": "2bbf2f929ba42f47",
+        "name": "",
+        "serial": "d70dc07e409d3255",
+        "x": 270,
+        "y": 200,
+        "wires": [
+            [
+                "a748dd917938ff78"
+            ]
+        ]
+    },
+    {
+        "id": "a748dd917938ff78",
+        "type": "json",
+        "z": "2bbf2f929ba42f47",
+        "name": "",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 430,
+        "y": 200,
+        "wires": [
+            [
+                "0f67edd97d26838c",
+                "6358c8353ae2f3d8",
+                "861d731f7390d8dc",
+                "2b0fb4e2916a1720",
+                "5391cabfdf6a0f46",
+                "bae23fe595e4e649"
+            ]
+        ]
+    },
+    {
+        "id": "6358c8353ae2f3d8",
+        "type": "change",
+        "z": "2bbf2f929ba42f47",
+        "name": "light",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.light",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 130,
+        "y": 300,
+        "wires": [
+            [
+                "052c8b207e3a0579"
+            ]
+        ]
+    },
+    {
+        "id": "7318d62f0eb4dacc",
+        "type": "ui_gauge",
+        "z": "2bbf2f929ba42f47",
+        "name": "",
+        "group": "f0801d461f45c003",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Light",
+        "label": "",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "1023",
+        "colors": [
+            "#ff0000",
+            "#e6e600",
+            "#008000"
+        ],
+        "seg1": "600",
+        "seg2": "700",
+        "diff": false,
+        "className": "",
+        "x": 470,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "861d731f7390d8dc",
+        "type": "change",
+        "z": "2bbf2f929ba42f47",
+        "name": "dist",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.dist",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 370,
+        "y": 380,
+        "wires": [
+            [
+                "5721bba1c04f9a0a"
+            ]
+        ]
+    },
+    {
+        "id": "0cd116408c35c35b",
+        "type": "ui_gauge",
+        "z": "2bbf2f929ba42f47",
+        "name": "",
+        "group": "f0801d461f45c003",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Distance",
+        "label": "",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "200",
+        "colors": [
+            "#008000",
+            "#e6e600",
+            "#ff0000"
+        ],
+        "seg1": "90",
+        "seg2": "120",
+        "diff": false,
+        "className": "",
+        "x": 680,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "2b0fb4e2916a1720",
+        "type": "function",
+        "z": "2bbf2f929ba42f47",
+        "name": "Status",
+        "func": "const d = msg.payload;\n\n// гарні назви режимів\nconst names = {\n    IDLE: \"😴 Очікування\",\n    FOCUS: \"📚 Фокус\",\n    PAUSE: \"⏸ Пауза\",\n    BREAK: \"☕ Перерва\"\n};\n\n// секунди → хв:сек (наприклад 75 → 1:15)\nconst m = Math.floor(d.left / 60);\nconst s = String(d.left % 60).padStart(2, \"0\");\n\nreturn [\n    { payload: names[d.mode] || d.mode },   // вихід 1: режим\n    { payload: m + \":\" + s }                // вихід 2: час\n];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 460,
+        "wires": [
+            [
+                "ca29b37d1979f0b8"
+            ],
+            [
+                "6e6f9c886b145f19"
+            ]
+        ]
+    },
+    {
+        "id": "ca29b37d1979f0b8",
+        "type": "ui_text",
+        "z": "2bbf2f929ba42f47",
+        "group": "ae41f9e6f28dcd69",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "state",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 390,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "6e6f9c886b145f19",
+        "type": "ui_text",
+        "z": "2bbf2f929ba42f47",
+        "group": "ae41f9e6f28dcd69",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Left",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 390,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "6d99923ee6a999af",
+        "type": "serial out",
+        "z": "2bbf2f929ba42f47",
+        "name": "",
+        "serial": "d70dc07e409d3255",
+        "x": 710,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "22081ae853aef93c",
+        "type": "ui_button",
+        "z": "2bbf2f929ba42f47",
+        "name": "",
+        "group": "338b20f6f0362162",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Start",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "START",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 570,
+        "y": 540,
+        "wires": [
+            [
+                "6d99923ee6a999af"
+            ]
+        ]
+    },
+    {
+        "id": "3e6b78e3c9de0f95",
+        "type": "ui_button",
+        "z": "2bbf2f929ba42f47",
+        "name": "",
+        "group": "338b20f6f0362162",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Pause",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "PAUSE",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 570,
+        "y": 580,
+        "wires": [
+            [
+                "6d99923ee6a999af"
+            ]
+        ]
+    },
+    {
+        "id": "371d32c5311b306f",
+        "type": "ui_button",
+        "z": "2bbf2f929ba42f47",
+        "name": "",
+        "group": "338b20f6f0362162",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Stop",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "STOP",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 570,
+        "y": 620,
+        "wires": [
+            [
+                "6d99923ee6a999af"
+            ]
+        ]
+    },
+    {
+        "id": "052c8b207e3a0579",
+        "type": "rbe",
+        "z": "2bbf2f929ba42f47",
+        "name": "light filter",
+        "func": "deadbandEq",
+        "gap": "15",
+        "start": "",
+        "inout": "out",
+        "septopics": false,
+        "property": "payload",
+        "topi": "topic",
+        "x": 300,
+        "y": 300,
+        "wires": [
+            [
+                "7318d62f0eb4dacc"
+            ]
+        ]
+    },
+    {
+        "id": "5721bba1c04f9a0a",
+        "type": "rbe",
+        "z": "2bbf2f929ba42f47",
+        "name": "dist filter",
+        "func": "deadbandEq",
+        "gap": "3",
+        "start": "",
+        "inout": "out",
+        "septopics": false,
+        "property": "payload",
+        "topi": "topic",
+        "x": 520,
+        "y": 380,
+        "wires": [
+            [
+                "0cd116408c35c35b"
+            ]
+        ]
+    },
+    {
+        "id": "655ef3c3263c0f68",
+        "type": "ui_slider",
+        "z": "2bbf2f929ba42f47",
+        "name": "",
+        "label": "Distance 'at the table'",
+        "tooltip": "",
+        "group": "ac27107e42edaad1",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": "30",
+        "max": "200",
+        "step": "5",
+        "className": "",
+        "x": 840,
+        "y": 720,
+        "wires": [
+            [
+                "d5213f7c0ef3c178"
+            ]
+        ]
+    },
+    {
+        "id": "d5213f7c0ef3c178",
+        "type": "function",
+        "z": "2bbf2f929ba42f47",
+        "name": "DESK",
+        "func": "msg.payload = \"DESK:\" + msg.payload;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 790,
+        "y": 640,
+        "wires": [
+            [
+                "6d99923ee6a999af"
+            ]
+        ]
+    },
+    {
+        "id": "4b34d138588557c2",
+        "type": "function",
+        "z": "2bbf2f929ba42f47",
+        "name": "DARK",
+        "func": "msg.payload = \"DARK:\" + msg.payload;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 670,
+        "y": 800,
+        "wires": [
+            [
+                "6d99923ee6a999af"
+            ]
+        ]
+    },
+    {
+        "id": "f9498c32459c91e1",
+        "type": "ui_slider",
+        "z": "2bbf2f929ba42f47",
+        "name": "",
+        "label": "Threshold of darkness",
+        "tooltip": "",
+        "group": "ac27107e42edaad1",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": "0",
+        "max": "1023",
+        "step": "10",
+        "className": "",
+        "x": 620,
+        "y": 860,
+        "wires": [
+            [
+                "4b34d138588557c2"
+            ]
+        ]
+    },
+    {
+        "id": "b6d4e28ab5efe0cf",
+        "type": "ui_dropdown",
+        "z": "2bbf2f929ba42f47",
+        "name": "",
+        "label": "Time: FOCUS",
+        "tooltip": "",
+        "place": "Select option",
+        "group": "338b20f6f0362162",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "multiple": false,
+        "options": [
+            {
+                "label": "1 min (test)",
+                "value": "0",
+                "type": "str"
+            },
+            {
+                "label": "15 min",
+                "value": "1",
+                "type": "str"
+            },
+            {
+                "label": "25 min",
+                "value": "2",
+                "type": "str"
+            },
+            {
+                "label": "45 min",
+                "value": "3",
+                "type": "str"
+            }
+        ],
+        "payload": "",
+        "topic": "topic",
+        "topicType": "msg",
+        "className": "",
+        "x": 1120,
+        "y": 740,
+        "wires": [
+            [
+                "3f92726e4e9a8b55"
+            ]
+        ]
+    },
+    {
+        "id": "3f92726e4e9a8b55",
+        "type": "function",
+        "z": "2bbf2f929ba42f47",
+        "name": "TIME",
+        "func": "msg.payload = \"TIME:\" + msg.payload;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1050,
+        "y": 580,
+        "wires": [
+            [
+                "6d99923ee6a999af"
+            ]
+        ]
+    },
+    {
+        "id": "5391cabfdf6a0f46",
+        "type": "change",
+        "z": "2bbf2f929ba42f47",
+        "name": "opt",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.opt",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1070,
+        "y": 480,
+        "wires": [
+            [
+                "23bc1e171ea6a280"
+            ]
+        ]
+    },
+    {
+        "id": "23bc1e171ea6a280",
+        "type": "rbe",
+        "z": "2bbf2f929ba42f47",
+        "name": "opt filter",
+        "func": "rbe",
+        "gap": "3",
+        "start": "",
+        "inout": "out",
+        "septopics": false,
+        "property": "payload",
+        "topi": "topic",
+        "x": 1240,
+        "y": 480,
+        "wires": [
+            [
+                "b6d4e28ab5efe0cf"
+            ]
+        ]
+    },
+    {
+        "id": "bae23fe595e4e649",
+        "type": "function",
+        "z": "2bbf2f929ba42f47",
+        "name": "stats",
+        "func": "// ===== Статистика Study Buddy =====\nconst d = msg.payload;\nconst now = Date.now();\n\nfunction fresh() {\n  return {\n    sessions: 0, awayCount: 0, darkCount: 0, focusSec: 0,\n    lightSum: 0, lightN: 0, lightMin: null, lightMax: null,\n    distSum: 0,  distN: 0,  distMin: null,  distMax: null,\n    lastMode: \"IDLE\", lastAway: 0, lastDark: 0, lastTime: now\n  };\n}\n\nlet s = flow.get(\"stats\") || fresh();\n\n// кнопка \"Скинути\"\nif (msg.topic === \"reset\") {\n  s = fresh();\n} else {\n  const focusing = (d.mode === \"FOCUS\");\n\n  // 1. завершені сесії: був фокус → стала перерва\n  if ((s.lastMode === \"FOCUS\" || s.lastMode === \"PAUSE\") && d.mode === \"BREAK\") s.sessions++;\n\n  // 2. скільки разів відходила / було темно (під час фокусу)\n  if (focusing && d.away === 1 && s.lastAway === 0) s.awayCount++;\n  if (focusing && d.dark === 1 && s.lastDark === 0) s.darkCount++;\n\n  // 3. скільки часу реально вчилась\n  if (focusing && d.away === 0) s.focusSec += (now - s.lastTime) / 1000;\n\n  // 4. світло й відстань під час фокусу: середнє, мін, макс\n  if (focusing) {\n    s.lightSum += d.light;  s.lightN++;\n    s.lightMin = (s.lightMin === null) ? d.light : Math.min(s.lightMin, d.light);\n    s.lightMax = (s.lightMax === null) ? d.light : Math.max(s.lightMax, d.light);\n    if (d.dist > 0) {\n      s.distSum += d.dist;  s.distN++;\n      s.distMin = (s.distMin === null) ? d.dist : Math.min(s.distMin, d.dist);\n      s.distMax = (s.distMax === null) ? d.dist : Math.max(s.distMax, d.dist);\n    }\n  }\n\n  s.lastMode = d.mode;  s.lastAway = d.away;  s.lastDark = d.dark;\n}\ns.lastTime = now;\nflow.set(\"stats\", s);\n\n// оновлюємо сайт не частіше ніж раз на секунду\nif (msg.topic !== \"reset\" && now - (context.get(\"lastOut\") || 0) < 1000) return null;\ncontext.set(\"lastOut\", now);\n\nconst avg = (sum, n) => n ? Math.round(sum / n) : \"—\";\nconst val = v => (v === null) ? \"—\" : v;\n\nmsg.payload = {\n  sessions:  s.sessions,\n  awayCount: s.awayCount,\n  darkCount: s.darkCount,\n  focusMin:  Math.floor(s.focusSec / 60),\n  lightAvg:  avg(s.lightSum, s.lightN), lightMin: val(s.lightMin), lightMax: val(s.lightMax),\n  distAvg:   avg(s.distSum, s.distN),   distMin:  val(s.distMin),  distMax:  val(s.distMax)\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 810,
+        "y": 60,
+        "wires": [
+            [
+                "991354d50ed782ea"
+            ]
+        ]
+    },
+    {
+        "id": "991354d50ed782ea",
+        "type": "ui_template",
+        "z": "2bbf2f929ba42f47",
+        "group": "8430b4e944845ac6",
+        "name": "stats card",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "format": "<style>\n    .sb-grid {\n        display: grid;\n        grid-template-columns: repeat(3, 1fr);\n        gap: 12px;\n        width: 100%;\n    }\n\n    .sb-card {\n        background: #101218;\n        color: #fff;\n        border-radius: 14px;\n        padding: 14px 16px;\n    }\n\n    .sb-num {\n        font-size: 30px;\n        font-weight: 700;\n        color: #7CE0B5;\n        line-height: 1.2;\n    }\n\n    .sb-lbl {\n        font-size: 12px;\n        opacity: .7;\n        margin-top: 4px;\n    }\n\n    .sb-wide {\n        grid-column: span 3;\n        display: flex;\n        justify-content: space-around;\n        text-align: center;\n    }\n\n    .sb-sub {\n        font-size: 20px;\n        font-weight: 600;\n    }\n\n    .sb-title {\n        font-size: 13px;\n        opacity: .8;\n        margin-bottom: 6px;\n        grid-column: span 3;\n        color: #7CE0B5;\n    }\n</style>\n\n<div class=\"sb-grid\">\n    <div class=\"sb-card\">\n        <div class=\"sb-num\">{{msg.payload.sessions}}</div>\n        <div class=\"sb-lbl\">завершених сесій</div>\n    </div>\n    <div class=\"sb-card\">\n        <div class=\"sb-num\">{{msg.payload.focusMin}} хв</div>\n        <div class=\"sb-lbl\">чистого фокусу</div>\n    </div>\n    <div class=\"sb-card\">\n        <div class=\"sb-num\">{{msg.payload.awayCount}}</div>\n        <div class=\"sb-lbl\">разів відходила</div>\n    </div>\n\n    <div class=\"sb-card\">\n        <div class=\"sb-num\">{{msg.payload.darkCount}}</div>\n        <div class=\"sb-lbl\">разів було темно</div>\n    </div>\n    <div class=\"sb-card sb-wide\" style=\"grid-column: span 2;\">\n        <div>\n            <div class=\"sb-sub\">{{msg.payload.lightMin}}</div>\n            <div class=\"sb-lbl\">світло мін</div>\n        </div>\n        <div>\n            <div class=\"sb-sub\" style=\"color:#7CE0B5\">{{msg.payload.lightAvg}}</div>\n            <div class=\"sb-lbl\">світло середнє</div>\n        </div>\n        <div>\n            <div class=\"sb-sub\">{{msg.payload.lightMax}}</div>\n            <div class=\"sb-lbl\">світло макс</div>\n        </div>\n    </div>\n\n    <div class=\"sb-card sb-wide\">\n        <div>\n            <div class=\"sb-sub\">{{msg.payload.distMin}} см</div>\n            <div class=\"sb-lbl\">відстань мін</div>\n        </div>\n        <div>\n            <div class=\"sb-sub\" style=\"color:#7CE0B5\">{{msg.payload.distAvg}} см</div>\n            <div class=\"sb-lbl\">відстань середня</div>\n        </div>\n        <div>\n            <div class=\"sb-sub\">{{msg.payload.distMax}} см</div>\n            <div class=\"sb-lbl\">відстань макс</div>\n        </div>\n    </div>\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 960,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "848efd351a5cdca8",
+        "type": "ui_button",
+        "z": "2bbf2f929ba42f47",
+        "name": "",
+        "group": "8430b4e944845ac6",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Reset stat.",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "reset",
+        "payloadType": "str",
+        "topic": "reset",
+        "topicType": "str",
+        "x": 970,
+        "y": 160,
+        "wires": [
+            [
+                "bae23fe595e4e649"
+            ]
+        ]
+    },
+    {
+        "id": "6552ec9bdb4b29b3",
+        "type": "ui_template",
+        "z": "2bbf2f929ba42f47",
+        "group": "",
+        "name": "style",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "format": "<link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Unbounded:wght@500;700&display=swap\"\n    rel=\"stylesheet\">\n<style>\n    body,\n    md-content,\n    md-card,\n    .md-button,\n    input,\n    md-select {\n        font-family: 'Inter', sans-serif !important;\n    }\n\n    md-toolbar {\n        background: #101218 !important;\n        border-bottom: 1px solid #23262F !important;\n    }\n\n    md-toolbar h1,\n    .md-toolbar-tools {\n        font-family: 'Unbounded', sans-serif !important;\n        color: #7CE0B5 !important;\n    }\n\n    ui-card-panel,\n    md-card {\n        border-radius: 18px !important;\n        border: 1px solid #23262F !important;\n    }\n\n    .nr-dashboard-cardtitle {\n        font-family: 'Unbounded', sans-serif !important;\n        color: #7CE0B5 !important;\n        font-size: 13px !important;\n        text-transform: uppercase !important;\n        letter-spacing: .06em !important;\n    }\n\n    .md-button {\n        border-radius: 12px !important;\n        font-weight: 600 !important;\n        text-transform: none !important;\n        color: #0B0D12 !important;\n    }\n</style>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "global",
+        "className": "",
+        "x": 1250,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ec0fd0bf1cee4322",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-serialport": "2.1.1",
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
