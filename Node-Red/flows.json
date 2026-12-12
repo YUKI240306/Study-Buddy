@@ -267,7 +267,7 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 250,
+        "x": 310,
         "y": 460,
         "wires": [
             [
@@ -299,8 +299,8 @@
         "seg2": "700",
         "diff": false,
         "className": "",
-        "x": 590,
-        "y": 460,
+        "x": 310,
+        "y": 540,
         "wires": []
     },
     {
@@ -340,7 +340,7 @@
         "width": 0,
         "height": 0,
         "gtype": "gage",
-        "title": "Distance",
+        "title": "Distance cm",
         "label": "",
         "format": "{{value}}",
         "min": 0,
@@ -354,7 +354,7 @@
         "seg2": "120",
         "diff": false,
         "className": "",
-        "x": 800,
+        "x": 810,
         "y": 540,
         "wires": []
     },
@@ -363,7 +363,7 @@
         "type": "function",
         "z": "2bbf2f929ba42f47",
         "name": "Status",
-        "func": "const d = msg.payload;\n\n// гарні назви режимів\nconst names = {\n    IDLE: \"😴 Очікування\",\n    FOCUS: \"📚 Фокус\",\n    PAUSE: \"⏸ Пауза\",\n    BREAK: \"☕ Перерва\"\n};\n\n// секунди → хв:сек (наприклад 75 → 1:15)\nconst m = Math.floor(d.left / 60);\nconst s = String(d.left % 60).padStart(2, \"0\");\n\nreturn [\n    { payload: names[d.mode] || d.mode },   // вихід 1: режим\n    { payload: m + \":\" + s }                // вихід 2: час\n];",
+        "func": "const d = msg.payload;\n\n// nice names for modes\nconst names = {\n    IDLE:  \"😴 Waiting\",\n    FOCUS: \"📚 Focus\",\n    PAUSE: \"⏸ Paused\",\n    BREAK: \"☕ Break\"\n};\n\n// seconds → min:sec (e.g. 75 → 1:15)\nconst m = Math.floor(d.left / 60);\nconst s = String(d.left % 60).padStart(2, \"0\");\n\nreturn [\n    { payload: names[d.mode] || d.mode },   // output 1: mode\n    { payload: m + \":\" + s }                // output 2: time left\n];",
         "outputs": 2,
         "timeout": 0,
         "noerr": 0,
@@ -529,11 +529,12 @@
         "septopics": false,
         "property": "payload",
         "topi": "topic",
-        "x": 420,
-        "y": 460,
+        "x": 120,
+        "y": 540,
         "wires": [
             [
-                "7318d62f0eb4dacc"
+                "7318d62f0eb4dacc",
+                "7acf26541552eaef"
             ]
         ]
     },
@@ -955,7 +956,48 @@
         ]
     },
     {
-        "id": "9552875b881ab6a5",
+        "id": "7acf26541552eaef",
+        "type": "function",
+        "z": "2bbf2f929ba42f47",
+        "name": "light units",
+        "func": "// 10-bit ADC: 0..1023  =  0..5 V\nconst raw  = msg.payload;\nconst volt = raw * 5 / 1023;                  // raw → volts\nconst pct  = Math.round(raw / 1023 * 100);    // raw → percent\n\nmsg.payload = pct + \"%  ·  \" + volt.toFixed(2) + \" V\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 120,
+        "y": 620,
+        "wires": [
+            [
+                "d331e5a7e4f43679"
+            ]
+        ]
+    },
+    {
+        "id": "d331e5a7e4f43679",
+        "type": "ui_text",
+        "z": "2bbf2f929ba42f47",
+        "group": "f0801d461f45c003",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Light level",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 300,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "03496cd36823edd2",
         "type": "global-config",
         "env": [],
         "modules": {
