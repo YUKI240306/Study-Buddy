@@ -30,7 +30,7 @@
     {
         "id": "c999b98ebf91e8ae",
         "type": "ui_tab",
-        "name": "Focus",
+        "name": "Mission control",
         "icon": "dashboard",
         "disabled": false,
         "hidden": false
@@ -180,7 +180,7 @@
     {
         "id": "4e79dc4d9c6a432f",
         "type": "ui_tab",
-        "name": "Stats",
+        "name": "Mission report",
         "icon": "dashboard",
         "disabled": false,
         "hidden": false
@@ -477,7 +477,7 @@
         "tooltip": "",
         "color": "",
         "bgcolor": "",
-        "className": "",
+        "className": "btn-pause",
         "icon": "",
         "payload": "PAUSE",
         "payloadType": "str",
@@ -505,7 +505,7 @@
         "tooltip": "",
         "color": "",
         "bgcolor": "",
-        "className": "",
+        "className": "btn-stop",
         "icon": "",
         "payload": "STOP",
         "payloadType": "str",
@@ -824,7 +824,7 @@
         "tooltip": "",
         "color": "",
         "bgcolor": "",
-        "className": "",
+        "className": "btn-stop",
         "icon": "",
         "payload": "reset",
         "payloadType": "str",
@@ -847,14 +847,14 @@
         "order": 0,
         "width": 0,
         "height": 0,
-        "format": "<link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Unbounded:wght@500;700&display=swap\"\n    rel=\"stylesheet\">\n<style>\n    body,\n    md-content,\n    md-card,\n    .md-button,\n    input,\n    md-select {\n        font-family: 'Inter', sans-serif !important;\n    }\n\n    md-toolbar {\n        background: #101218 !important;\n        border-bottom: 1px solid #23262F !important;\n    }\n\n    md-toolbar h1,\n    .md-toolbar-tools {\n        font-family: 'Unbounded', sans-serif !important;\n        color: #7CE0B5 !important;\n    }\n\n    ui-card-panel,\n    md-card {\n        border-radius: 18px !important;\n        border: 1px solid #23262F !important;\n    }\n\n    .nr-dashboard-cardtitle {\n        font-family: 'Unbounded', sans-serif !important;\n        color: #7CE0B5 !important;\n        font-size: 13px !important;\n        text-transform: uppercase !important;\n        letter-spacing: .06em !important;\n    }\n\n    .md-button {\n        border-radius: 12px !important;\n        font-weight: 600 !important;\n        text-transform: none !important;\n        color: #0B0D12 !important;\n    }\n</style>",
+        "format": "<link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@500;700;900&display=swap\" rel=\"stylesheet\">\n<style>\n/* ===== 👽 Study Buddy: alien mission control theme ===== */\n:root {\n  --space: #03050d;\n  --glass: rgba(16, 28, 60, .45);\n  --deep:  rgba(5, 10, 25, .55);\n  --line:  rgba(140, 200, 255, .18);\n  --alien: #7CFFB2;\n  --cosmic:#5AB4FF;\n  --text:  #E6F0FF;\n  --muted: rgba(230, 240, 255, .65);\n}\n\n/* fonts */\nbody, md-content, md-card, .md-button, input, md-select { font-family: 'Inter', sans-serif !important; }\n\n/* cosmic background: stars + glow */\nbody {\n  background-color: var(--space) !important;\n  background-image:\n    radial-gradient(1.5px 1.5px at 20% 30%, rgba(255,255,255,.9), transparent),\n    radial-gradient(1px 1px at 70% 80%, rgba(255,255,255,.7), transparent),\n    radial-gradient(1px 1px at 45% 60%, rgba(180,220,255,.8), transparent),\n    radial-gradient(1px 1px at 85% 15%, rgba(255,255,255,.6), transparent),\n    radial-gradient(ellipse at 80% -10%, rgba(90,180,255,.30), transparent 55%),\n    radial-gradient(ellipse at 0% 110%, rgba(124,255,178,.14), transparent 50%) !important;\n  background-size: 230px 230px, 170px 170px, 310px 310px, 270px 270px, 100% 100%, 100% 100% !important;\n  background-attachment: fixed !important;\n  color: var(--text) !important;\n}\nmd-content, md-content.md-default-theme, #Xlayout, .masonry-container { background: transparent !important; }\n\n/* top bar */\nmd-toolbar, md-toolbar.md-default-theme {\n  background: rgba(3,5,13,.7) !important;\n  backdrop-filter: blur(10px);\n  border-bottom: 1px solid var(--line) !important;\n  box-shadow: none !important;\n}\nmd-toolbar h1, md-toolbar .md-toolbar-tools h1 {\n  font-family: 'Unbounded', sans-serif !important;\n  color: #7CFFB2 !important;\n  -webkit-text-fill-color: #7CFFB2 !important;\n  background: none !important;\n  letter-spacing: .08em;\n}\nmd-toolbar h1::before {\n  content: \"👽 STUDY BUDDY  ·  \";\n  color: #E6F0FF !important;\n  -webkit-text-fill-color: #E6F0FF !important;\n}\nmd-toolbar .md-button, md-toolbar i, md-toolbar md-icon { color: #E6F0FF !important; }\n\n/* side menu */\nmd-sidenav, md-sidenav md-content { background: #050a1a !important; }\nmd-sidenav .md-button, md-sidenav md-list-item, md-sidenav p, md-sidenav i { color: var(--text) !important; }\n\n/* groups = glass cards */\nui-card-panel {\n  background: var(--glass) !important;\n  border: 1px solid var(--line) !important;\n  border-radius: 22px !important;\n  backdrop-filter: blur(12px);\n  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 0 40px rgba(90,180,255,.06) !important;\n}\n.nr-dashboard-cardtitle {\n  background: transparent !important;\n  font-family: 'Unbounded', sans-serif !important;\n  color: var(--alien) !important;\n  font-size: 13px !important;\n  letter-spacing: .14em !important;\n  text-transform: uppercase !important;\n  text-shadow: 0 0 12px rgba(124,255,178,.5);\n}\n\n/* widgets inside groups: dark, no white */\nui-card-panel md-card, md-card.nr-dashboard-widget {\n  background: var(--deep) !important;\n  color: var(--text) !important;\n  border: 1px solid var(--line) !important;\n  border-radius: 14px !important;\n  box-shadow: none !important;\n}\n\n/* text widgets */\n.nr-dashboard-text .label, .nr-dashboard-text p.label { color: var(--muted) !important; }\n.nr-dashboard-text .value, .nr-dashboard-text p.value { color: var(--text) !important; font-weight: 600 !important; }\n\n/* gauges */\n.nr-dashboard-gauge text, .nr-dashboard-gauge tspan { fill: var(--text) !important; }\n.nr-dashboard-gauge svg path:first-of-type { fill: rgba(255,255,255,.08) !important; }\n\n/* buttons (default = START green) */\nui-card-panel .md-button, .nr-dashboard-button .md-button, .md-button.nr-dashboard-button {\n  border-radius: 14px !important;\n  font-family: 'Unbounded', sans-serif !important;\n  font-weight: 700 !important;\n  letter-spacing: .1em !important;\n  text-transform: uppercase !important;\n  background: var(--alien) !important;\n  color: var(--space) !important;\n  box-shadow: 0 0 22px rgba(124,255,178,.35) !important;\n}\n/* button colours by Class */\n.btn-pause, .btn-pause .md-button {\n  background: rgba(90,180,255,.14) !important;\n  color: #CFE6FF !important;\n  border: 1px solid var(--cosmic) !important;\n  box-shadow: none !important;\n}\n.btn-stop, .btn-stop .md-button {\n  background: rgba(255,107,129,.1) !important;\n  color: #FFC2CC !important;\n  border: 1px solid rgba(255,140,160,.5) !important;\n  box-shadow: none !important;\n}\n\n/* sliders */\nmd-slider .md-track { background: rgba(255,255,255,.15) !important; }\nmd-slider .md-track-fill { background: var(--alien) !important; }\nmd-slider .md-thumb:after { background-color: var(--alien) !important; border-color: var(--alien) !important; }\nmd-slider .md-sign { background-color: var(--alien) !important; }\nmd-slider .md-sign:after { border-top-color: var(--alien) !important; }\nmd-slider .md-sign .md-thumb-text, md-slider .md-thumb-text {\n  color: #03050d !important;\n  -webkit-text-fill-color: #03050d !important;\n  font-weight: 700 !important;\n}\n.nr-dashboard-slider p, .nr-dashboard-slider label { color: var(--text) !important; }\n\n/* dropdown */\nmd-input-container label, .nr-dashboard-dropdown label, .nr-dashboard-dropdown p { color: var(--muted) !important; }\nmd-select .md-select-value { color: var(--text) !important; border-bottom-color: var(--line) !important; }\nmd-select-menu, md-select-menu md-content, .md-select-menu-container md-content { background: #0a1228 !important; }\nmd-option { color: var(--text) !important; }\nmd-option:hover, md-option[selected] { background: rgba(124,255,178,.15) !important; }\n\n/* stats card: no white box, nothing cut off */\nmd-card.nr-dashboard-template {\n  background: transparent !important;\n  border: none !important;\n  overflow: visible !important;\n  height: auto !important;\n}\n.sb-card { background: var(--deep) !important; border: 1px solid var(--line) !important; border-radius: 18px !important; }\n.sb-num  { font-family: 'Unbounded', sans-serif !important; color: var(--alien) !important; text-shadow: 0 0 16px rgba(124,255,178,.35); }\n.sb-head { font-family: 'Unbounded', sans-serif !important; color: var(--alien) !important; }\n.sb-fill { background: var(--alien) !important; box-shadow: 0 0 12px var(--alien); }\n.sb-good { color: var(--alien) !important; }\n.sb-bad  { color: #FF8FA3 !important; }\n.sb-table td { border-top-color: var(--line) !important; }\n\n/* thin dark scrollbars */\n* { scrollbar-width: thin; scrollbar-color: rgba(140,200,255,.25) transparent; }\n::-webkit-scrollbar { width: 8px; height: 8px; }\n::-webkit-scrollbar-track { background: transparent; }\n::-webkit-scrollbar-thumb { background: rgba(140,200,255,.25); border-radius: 8px; }\n/* turn off any colour filter on the top bar and sliders */\nmd-toolbar, md-toolbar *, md-slider, md-slider * {\n  filter: none !important;\n  mix-blend-mode: normal !important;\n  opacity: 1 !important;\n}\n</style>",
         "storeOutMessages": true,
         "fwdInMessages": true,
         "resendOnRefresh": true,
         "templateScope": "global",
         "className": "",
-        "x": 3070,
-        "y": 280,
+        "x": 2850,
+        "y": 200,
         "wires": [
             []
         ]
@@ -1093,7 +1093,7 @@
         ]
     },
     {
-        "id": "dba51d7eabfd9806",
+        "id": "8184efb43378eb4c",
         "type": "global-config",
         "env": [],
         "modules": {
