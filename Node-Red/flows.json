@@ -209,8 +209,8 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 600,
-        "y": 200,
+        "x": 800,
+        "y": 360,
         "wires": []
     },
     {
@@ -219,11 +219,11 @@
         "z": "2bbf2f929ba42f47",
         "name": "",
         "serial": "d70dc07e409d3255",
-        "x": 270,
-        "y": 200,
+        "x": 170,
+        "y": 360,
         "wires": [
             [
-                "a748dd917938ff78"
+                "7cc8c4207494f045"
             ]
         ]
     },
@@ -235,8 +235,8 @@
         "property": "payload",
         "action": "",
         "pretty": false,
-        "x": 430,
-        "y": 200,
+        "x": 550,
+        "y": 360,
         "wires": [
             [
                 "0f67edd97d26838c",
@@ -267,8 +267,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 130,
-        "y": 300,
+        "x": 250,
+        "y": 460,
         "wires": [
             [
                 "052c8b207e3a0579"
@@ -299,8 +299,8 @@
         "seg2": "700",
         "diff": false,
         "className": "",
-        "x": 470,
-        "y": 300,
+        "x": 590,
+        "y": 460,
         "wires": []
     },
     {
@@ -322,8 +322,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 370,
-        "y": 380,
+        "x": 490,
+        "y": 540,
         "wires": [
             [
                 "5721bba1c04f9a0a"
@@ -354,8 +354,8 @@
         "seg2": "120",
         "diff": false,
         "className": "",
-        "x": 680,
-        "y": 380,
+        "x": 800,
+        "y": 540,
         "wires": []
     },
     {
@@ -370,8 +370,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 390,
-        "y": 460,
+        "x": 510,
+        "y": 620,
         "wires": [
             [
                 "ca29b37d1979f0b8"
@@ -398,8 +398,8 @@
         "font": "",
         "fontSize": 16,
         "color": "#000000",
-        "x": 390,
-        "y": 520,
+        "x": 510,
+        "y": 680,
         "wires": []
     },
     {
@@ -419,8 +419,8 @@
         "font": "",
         "fontSize": 16,
         "color": "#000000",
-        "x": 390,
-        "y": 560,
+        "x": 510,
+        "y": 720,
         "wires": []
     },
     {
@@ -429,8 +429,8 @@
         "z": "2bbf2f929ba42f47",
         "name": "",
         "serial": "d70dc07e409d3255",
-        "x": 710,
-        "y": 500,
+        "x": 910,
+        "y": 700,
         "wires": []
     },
     {
@@ -453,11 +453,11 @@
         "payloadType": "str",
         "topic": "topic",
         "topicType": "msg",
-        "x": 570,
-        "y": 540,
+        "x": 330,
+        "y": 1020,
         "wires": [
             [
-                "6d99923ee6a999af"
+                "7c7a1f57741e427c"
             ]
         ]
     },
@@ -481,11 +481,11 @@
         "payloadType": "str",
         "topic": "topic",
         "topicType": "msg",
-        "x": 570,
-        "y": 580,
+        "x": 330,
+        "y": 1060,
         "wires": [
             [
-                "6d99923ee6a999af"
+                "7c7a1f57741e427c"
             ]
         ]
     },
@@ -509,11 +509,11 @@
         "payloadType": "str",
         "topic": "topic",
         "topicType": "msg",
-        "x": 570,
-        "y": 620,
+        "x": 330,
+        "y": 1100,
         "wires": [
             [
-                "6d99923ee6a999af"
+                "7c7a1f57741e427c"
             ]
         ]
     },
@@ -529,8 +529,8 @@
         "septopics": false,
         "property": "payload",
         "topi": "topic",
-        "x": 300,
-        "y": 300,
+        "x": 420,
+        "y": 460,
         "wires": [
             [
                 "7318d62f0eb4dacc"
@@ -549,8 +549,8 @@
         "septopics": false,
         "property": "payload",
         "topi": "topic",
-        "x": 520,
-        "y": 380,
+        "x": 640,
+        "y": 540,
         "wires": [
             [
                 "0cd116408c35c35b"
@@ -576,8 +576,8 @@
         "max": "200",
         "step": "5",
         "className": "",
-        "x": 840,
-        "y": 720,
+        "x": 760,
+        "y": 1280,
         "wires": [
             [
                 "d5213f7c0ef3c178"
@@ -597,10 +597,10 @@
         "finalize": "",
         "libs": [],
         "x": 790,
-        "y": 640,
+        "y": 1220,
         "wires": [
             [
-                "6d99923ee6a999af"
+                "7c7a1f57741e427c"
             ]
         ]
     },
@@ -616,11 +616,11 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 670,
-        "y": 800,
+        "x": 550,
+        "y": 1220,
         "wires": [
             [
-                "6d99923ee6a999af"
+                "7c7a1f57741e427c"
             ]
         ]
     },
@@ -643,8 +643,8 @@
         "max": "1023",
         "step": "10",
         "className": "",
-        "x": 620,
-        "y": 860,
+        "x": 500,
+        "y": 1280,
         "wires": [
             [
                 "4b34d138588557c2"
@@ -691,8 +691,8 @@
         "topic": "topic",
         "topicType": "msg",
         "className": "",
-        "x": 1120,
-        "y": 740,
+        "x": 1140,
+        "y": 1120,
         "wires": [
             [
                 "3f92726e4e9a8b55"
@@ -711,11 +711,11 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1050,
-        "y": 580,
+        "x": 1030,
+        "y": 1020,
         "wires": [
             [
-                "6d99923ee6a999af"
+                "7c7a1f57741e427c"
             ]
         ]
     },
@@ -738,8 +738,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 1070,
-        "y": 480,
+        "x": 1190,
+        "y": 640,
         "wires": [
             [
                 "23bc1e171ea6a280"
@@ -758,8 +758,8 @@
         "septopics": false,
         "property": "payload",
         "topi": "topic",
-        "x": 1240,
-        "y": 480,
+        "x": 1360,
+        "y": 640,
         "wires": [
             [
                 "b6d4e28ab5efe0cf"
@@ -778,8 +778,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 810,
-        "y": 60,
+        "x": 930,
+        "y": 220,
         "wires": [
             [
                 "991354d50ed782ea"
@@ -801,8 +801,8 @@
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 960,
-        "y": 80,
+        "x": 1080,
+        "y": 240,
         "wires": [
             []
         ]
@@ -827,8 +827,8 @@
         "payloadType": "str",
         "topic": "reset",
         "topicType": "str",
-        "x": 970,
-        "y": 160,
+        "x": 1090,
+        "y": 320,
         "wires": [
             [
                 "bae23fe595e4e649"
@@ -850,14 +850,112 @@
         "resendOnRefresh": true,
         "templateScope": "global",
         "className": "",
-        "x": 1250,
-        "y": 140,
+        "x": 1370,
+        "y": 300,
         "wires": [
             []
         ]
     },
     {
-        "id": "ec0fd0bf1cee4322",
+        "id": "7cc8c4207494f045",
+        "type": "function",
+        "z": "2bbf2f929ba42f47",
+        "name": "validate",
+        "func": "// Regex = template of a correct message from Arduino\nconst pattern = /^\\{\"mode\":\"(IDLE|FOCUS|PAUSE|BREAK)\",\"left\":\\d{1,4},\"focusMin\":\\d{1,2},\"opt\":[0-3],\"dist\":\\d{1,3},\"light\":\\d{1,4},\"away\":[01],\"dark\":[01],\"desk\":\\d{1,3},\"darkTh\":\\d{1,4}\\}$/;\n\nconst line = String(msg.payload).trim();   // remove \\r and spaces\n\nif (!pattern.test(line)) {\n    // bad message → count it and drop it\n    const bad = (context.get(\"bad\") || 0) + 1;\n    context.set(\"bad\", bad);\n    node.status({fill:\"red\", shape:\"ring\", text:\"rejected: \" + bad});\n    node.warn(\"Rejected: \" + line);\n    return null;\n}\n\n// good message → pass it on to json\nmsg.payload = line;\nnode.status({fill:\"green\", shape:\"dot\", text:\"ok, rejected: \" + (context.get(\"bad\") || 0)});\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 340,
+        "wires": [
+            [
+                "a748dd917938ff78"
+            ]
+        ]
+    },
+    {
+        "id": "7c7a1f57741e427c",
+        "type": "function",
+        "z": "2bbf2f929ba42f47",
+        "name": "check command",
+        "func": "// Regex = list of allowed commands\nconst pattern = /^(START|PAUSE|STOP|TIME:[0-3]|DESK:\\d{2,3}|DARK:\\d{1,4})$/;\nconst cmd = String(msg.payload).trim();\n\nif (!pattern.test(cmd)) {\n    node.status({fill:\"red\", shape:\"ring\", text:\"blocked: \" + cmd});\n    node.warn(\"Blocked command: \" + cmd);\n    return null;\n}\n\nnode.status({fill:\"green\", shape:\"dot\", text:\"sent: \" + cmd});\nmsg.payload = cmd;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 720,
+        "y": 740,
+        "wires": [
+            [
+                "6d99923ee6a999af"
+            ]
+        ]
+    },
+    {
+        "id": "efe6bb3b40d590e2",
+        "type": "inject",
+        "z": "2bbf2f929ba42f47",
+        "name": "test bad input",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"mode\":\"HACK\",\"left\":5}",
+        "payloadType": "str",
+        "x": 310,
+        "y": 180,
+        "wires": [
+            [
+                "7cc8c4207494f045"
+            ]
+        ]
+    },
+    {
+        "id": "171c3f649da88550",
+        "type": "inject",
+        "z": "2bbf2f929ba42f47",
+        "name": "test bad command",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "DESK:9999",
+        "payloadType": "str",
+        "x": 950,
+        "y": 820,
+        "wires": [
+            [
+                "7c7a1f57741e427c"
+            ]
+        ]
+    },
+    {
+        "id": "9552875b881ab6a5",
         "type": "global-config",
         "env": [],
         "modules": {
