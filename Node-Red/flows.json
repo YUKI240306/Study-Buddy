@@ -209,8 +209,8 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 800,
-        "y": 360,
+        "x": 2340,
+        "y": 1360,
         "wires": []
     },
     {
@@ -219,8 +219,8 @@
         "z": "2bbf2f929ba42f47",
         "name": "",
         "serial": "d70dc07e409d3255",
-        "x": 170,
-        "y": 360,
+        "x": 1450,
+        "y": 1240,
         "wires": [
             [
                 "7cc8c4207494f045"
@@ -235,8 +235,8 @@
         "property": "payload",
         "action": "",
         "pretty": false,
-        "x": 550,
-        "y": 360,
+        "x": 1830,
+        "y": 1200,
         "wires": [
             [
                 "0f67edd97d26838c",
@@ -244,7 +244,9 @@
                 "861d731f7390d8dc",
                 "2b0fb4e2916a1720",
                 "5391cabfdf6a0f46",
-                "bae23fe595e4e649"
+                "bae23fe595e4e649",
+                "5beb56a05891cd4c",
+                "299c63ac6dc54e23"
             ]
         ]
     },
@@ -267,8 +269,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 310,
-        "y": 460,
+        "x": 1590,
+        "y": 1340,
         "wires": [
             [
                 "052c8b207e3a0579"
@@ -299,8 +301,8 @@
         "seg2": "700",
         "diff": false,
         "className": "",
-        "x": 310,
-        "y": 540,
+        "x": 1590,
+        "y": 1420,
         "wires": []
     },
     {
@@ -322,8 +324,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 490,
-        "y": 540,
+        "x": 1770,
+        "y": 1420,
         "wires": [
             [
                 "5721bba1c04f9a0a"
@@ -354,8 +356,8 @@
         "seg2": "120",
         "diff": false,
         "className": "",
-        "x": 810,
-        "y": 540,
+        "x": 2090,
+        "y": 1420,
         "wires": []
     },
     {
@@ -370,8 +372,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 510,
-        "y": 620,
+        "x": 1790,
+        "y": 1500,
         "wires": [
             [
                 "ca29b37d1979f0b8"
@@ -398,8 +400,8 @@
         "font": "",
         "fontSize": 16,
         "color": "#000000",
-        "x": 510,
-        "y": 680,
+        "x": 1790,
+        "y": 1560,
         "wires": []
     },
     {
@@ -419,8 +421,8 @@
         "font": "",
         "fontSize": 16,
         "color": "#000000",
-        "x": 510,
-        "y": 720,
+        "x": 1790,
+        "y": 1600,
         "wires": []
     },
     {
@@ -429,8 +431,8 @@
         "z": "2bbf2f929ba42f47",
         "name": "",
         "serial": "d70dc07e409d3255",
-        "x": 910,
-        "y": 700,
+        "x": 2470,
+        "y": 20,
         "wires": []
     },
     {
@@ -453,8 +455,8 @@
         "payloadType": "str",
         "topic": "topic",
         "topicType": "msg",
-        "x": 330,
-        "y": 1020,
+        "x": 1890,
+        "y": 340,
         "wires": [
             [
                 "7c7a1f57741e427c"
@@ -481,8 +483,8 @@
         "payloadType": "str",
         "topic": "topic",
         "topicType": "msg",
-        "x": 330,
-        "y": 1060,
+        "x": 1890,
+        "y": 380,
         "wires": [
             [
                 "7c7a1f57741e427c"
@@ -509,8 +511,8 @@
         "payloadType": "str",
         "topic": "topic",
         "topicType": "msg",
-        "x": 330,
-        "y": 1100,
+        "x": 1890,
+        "y": 420,
         "wires": [
             [
                 "7c7a1f57741e427c"
@@ -529,8 +531,8 @@
         "septopics": false,
         "property": "payload",
         "topi": "topic",
-        "x": 120,
-        "y": 540,
+        "x": 1400,
+        "y": 1420,
         "wires": [
             [
                 "7318d62f0eb4dacc",
@@ -550,8 +552,8 @@
         "septopics": false,
         "property": "payload",
         "topi": "topic",
-        "x": 640,
-        "y": 540,
+        "x": 1920,
+        "y": 1420,
         "wires": [
             [
                 "0cd116408c35c35b"
@@ -569,7 +571,7 @@
         "order": 0,
         "width": 0,
         "height": 0,
-        "passthru": true,
+        "passthru": false,
         "outs": "end",
         "topic": "topic",
         "topicType": "msg",
@@ -577,8 +579,8 @@
         "max": "200",
         "step": "5",
         "className": "",
-        "x": 760,
-        "y": 1280,
+        "x": 2320,
+        "y": 600,
         "wires": [
             [
                 "d5213f7c0ef3c178"
@@ -597,8 +599,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 790,
-        "y": 1220,
+        "x": 2350,
+        "y": 540,
         "wires": [
             [
                 "7c7a1f57741e427c"
@@ -617,8 +619,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 550,
-        "y": 1220,
+        "x": 2110,
+        "y": 540,
         "wires": [
             [
                 "7c7a1f57741e427c"
@@ -636,7 +638,7 @@
         "order": 0,
         "width": 0,
         "height": 0,
-        "passthru": true,
+        "passthru": false,
         "outs": "end",
         "topic": "topic",
         "topicType": "msg",
@@ -644,8 +646,8 @@
         "max": "1023",
         "step": "10",
         "className": "",
-        "x": 500,
-        "y": 1280,
+        "x": 2060,
+        "y": 600,
         "wires": [
             [
                 "4b34d138588557c2"
@@ -692,8 +694,8 @@
         "topic": "topic",
         "topicType": "msg",
         "className": "",
-        "x": 1140,
-        "y": 1120,
+        "x": 2700,
+        "y": 440,
         "wires": [
             [
                 "3f92726e4e9a8b55"
@@ -712,8 +714,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1030,
-        "y": 1020,
+        "x": 2590,
+        "y": 340,
         "wires": [
             [
                 "7c7a1f57741e427c"
@@ -739,8 +741,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 1190,
-        "y": 640,
+        "x": 2810,
+        "y": 1340,
         "wires": [
             [
                 "23bc1e171ea6a280"
@@ -759,8 +761,8 @@
         "septopics": false,
         "property": "payload",
         "topi": "topic",
-        "x": 1360,
-        "y": 640,
+        "x": 2980,
+        "y": 1340,
         "wires": [
             [
                 "b6d4e28ab5efe0cf"
@@ -779,8 +781,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 930,
-        "y": 220,
+        "x": 2210,
+        "y": 1100,
         "wires": [
             [
                 "991354d50ed782ea"
@@ -802,8 +804,8 @@
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 1080,
-        "y": 240,
+        "x": 2360,
+        "y": 1120,
         "wires": [
             []
         ]
@@ -828,8 +830,8 @@
         "payloadType": "str",
         "topic": "reset",
         "topicType": "str",
-        "x": 1090,
-        "y": 320,
+        "x": 2370,
+        "y": 1200,
         "wires": [
             [
                 "bae23fe595e4e649"
@@ -851,8 +853,8 @@
         "resendOnRefresh": true,
         "templateScope": "global",
         "className": "",
-        "x": 1370,
-        "y": 300,
+        "x": 3070,
+        "y": 280,
         "wires": [
             []
         ]
@@ -869,8 +871,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 340,
-        "y": 340,
+        "x": 1620,
+        "y": 1220,
         "wires": [
             [
                 "a748dd917938ff78"
@@ -889,8 +891,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 720,
-        "y": 740,
+        "x": 2280,
+        "y": 60,
         "wires": [
             [
                 "6d99923ee6a999af"
@@ -918,8 +920,8 @@
         "topic": "",
         "payload": "{\"mode\":\"HACK\",\"left\":5}",
         "payloadType": "str",
-        "x": 310,
-        "y": 180,
+        "x": 1590,
+        "y": 1060,
         "wires": [
             [
                 "7cc8c4207494f045"
@@ -947,8 +949,8 @@
         "topic": "",
         "payload": "DESK:9999",
         "payloadType": "str",
-        "x": 950,
-        "y": 820,
+        "x": 2510,
+        "y": 140,
         "wires": [
             [
                 "7c7a1f57741e427c"
@@ -967,8 +969,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 120,
-        "y": 620,
+        "x": 1400,
+        "y": 1500,
         "wires": [
             [
                 "d331e5a7e4f43679"
@@ -992,12 +994,106 @@
         "font": "",
         "fontSize": 16,
         "color": "#000000",
-        "x": 300,
-        "y": 620,
+        "x": 1580,
+        "y": 1500,
         "wires": []
     },
     {
-        "id": "aad38dd1b69c96d5",
+        "id": "5beb56a05891cd4c",
+        "type": "change",
+        "z": "2bbf2f929ba42f47",
+        "name": "desk",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.desk",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1810,
+        "y": 720,
+        "wires": [
+            [
+                "15e8af46cac7d79e"
+            ]
+        ]
+    },
+    {
+        "id": "15e8af46cac7d79e",
+        "type": "rbe",
+        "z": "2bbf2f929ba42f47",
+        "name": "desk filter",
+        "func": "rbe",
+        "gap": "3",
+        "start": "",
+        "inout": "out",
+        "septopics": false,
+        "property": "payload",
+        "topi": "topic",
+        "x": 1980,
+        "y": 720,
+        "wires": [
+            [
+                "655ef3c3263c0f68"
+            ]
+        ]
+    },
+    {
+        "id": "299c63ac6dc54e23",
+        "type": "change",
+        "z": "2bbf2f929ba42f47",
+        "name": "darkTh",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.darkTh",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1820,
+        "y": 760,
+        "wires": [
+            [
+                "dfba58edb9b317cf"
+            ]
+        ]
+    },
+    {
+        "id": "dfba58edb9b317cf",
+        "type": "rbe",
+        "z": "2bbf2f929ba42f47",
+        "name": "darkTh filter",
+        "func": "rbe",
+        "gap": "3",
+        "start": "",
+        "inout": "out",
+        "septopics": false,
+        "property": "payload",
+        "topi": "topic",
+        "x": 1990,
+        "y": 760,
+        "wires": [
+            [
+                "f9498c32459c91e1"
+            ]
+        ]
+    },
+    {
+        "id": "dba51d7eabfd9806",
         "type": "global-config",
         "env": [],
         "modules": {
