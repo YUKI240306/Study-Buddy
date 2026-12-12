@@ -1,4 +1,4 @@
-// ===== Study Buddy v5: two-way communication (commands from Node-RED) =====
+// ===== Study Buddy v6: faster serial (115200) + instant updates =====
 #include <Wire.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
@@ -114,7 +114,7 @@ void togglePause() { paused = !paused; beep(1, 80); }
 void stopFocus()   { mode = IDLE; timeLeft = 0; paused = false; beep(1, 600); }
 void skipBreak()   { mode = IDLE; timeLeft = 0; beep(1, 80); }
 
-// ===== читаємо команди з USB =====
+// ===== команди з USB =====
 void handleCommand(char* c) {
   if (strcmp(c, "START") == 0) {
     if (mode == IDLE) startFocus();
@@ -138,13 +138,14 @@ void handleCommand(char* c) {
 void readCommands() {
   while (Serial.available() > 0) {
     char ch = Serial.read();
-    if (ch == '\n' || ch == '\r') {              // кінець команди
+    if (ch == '\n' || ch == '\r') {
       if (cmdLen > 0) {
         cmdBuf[cmdLen] = '\0';
         handleCommand(cmdBuf);
+        lastPrint = 0;                 // одразу повідомити сайт
         cmdLen = 0;
       }
-    } else if (cmdLen < sizeof(cmdBuf) - 1) {    // збираємо букви
+    } else if (cmdLen < sizeof(cmdBuf) - 1) {
       cmdBuf[cmdLen++] = ch;
     }
   }
@@ -217,7 +218,7 @@ void drawFace(unsigned long now) {
 }
 
 void setup() {
-  Serial.begin(9600);
+  Serial.begin(115200);                  // швидше, ніж 9600
   pinMode(trigPin, OUTPUT);  pinMode(echoPin, INPUT);
   pinMode(redPin, OUTPUT);   pinMode(greenPin, OUTPUT);  pinMode(bluePin, OUTPUT);
   pinMode(buzzerPin, OUTPUT);
@@ -334,8 +335,8 @@ void loop() {
     drawFace(now);
   }
 
-  // ===== 11. дані для Node-RED (JSON) =====
-  if (now - lastPrint >= 500) {
+  // ===== 11. дані для Node-RED (JSON), 4 рази на секунду =====
+  if (now - lastPrint >= 250) {
     lastPrint = now;
     Serial.print(F("{\"mode\":\""));
     if (mode == IDLE) Serial.print(F("IDLE"));
