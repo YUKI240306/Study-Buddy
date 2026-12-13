@@ -1111,9 +1111,9 @@
         "dot": false,
         "ymin": "",
         "ymax": "",
-        "removeOlder": 1,
+        "removeOlder": "5",
         "removeOlderPoints": "",
-        "removeOlderUnit": "3600",
+        "removeOlderUnit": "60",
         "cutout": 0,
         "useOneColor": false,
         "useUTC": false,
@@ -1138,7 +1138,7 @@
         ]
     },
     {
-        "id": "49b95922088d7677",
+        "id": "76b5037fadc89d46",
         "type": "global-config",
         "env": [],
         "modules": {
