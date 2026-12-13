@@ -36,7 +36,7 @@ int optionIndex = 0;
 unsigned long focusLength = 60000UL;
 
 // servo angles
-int ARM_REST = 90;  int ARM_A = 40;  int ARM_B = 140;  int HEAD_CENTER = 90;
+int ARM_REST = 170;  int ARM_A = 40;  int ARM_B = 5;  int HEAD_CENTER = 90;   // arm (right side): 170 = hanging down, 5-40 = raised up and waving
 
 // ----- modes (state machine) -----
 const int IDLE = 0;  const int FOCUS = 1;  const int BREAK_TIME = 2;
@@ -276,10 +276,10 @@ void loop() {
 
   // ===== 4. choose focus time with the joystick (only in IDLE) =====
   if (mode == IDLE && joyCentered) {
-    if (joyX > 900) {
+    if (joyX < 100) {                 // joystick up = more time
       if (optionIndex < 3) optionIndex++;
       joyCentered = false; changedTime = now; beep(1, 40);
-    } else if (joyX < 100) {
+    } else if (joyX > 900) {          // joystick down = less time
       if (optionIndex > 0) optionIndex--;
       joyCentered = false; changedTime = now; beep(1, 40);
     }
