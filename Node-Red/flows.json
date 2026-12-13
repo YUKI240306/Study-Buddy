@@ -241,12 +241,12 @@
             [
                 "0f67edd97d26838c",
                 "6358c8353ae2f3d8",
-                "861d731f7390d8dc",
                 "2b0fb4e2916a1720",
                 "5391cabfdf6a0f46",
                 "bae23fe595e4e649",
                 "5beb56a05891cd4c",
-                "299c63ac6dc54e23"
+                "299c63ac6dc54e23",
+                "861d731f7390d8dc"
             ]
         ]
     },
@@ -536,7 +536,8 @@
         "wires": [
             [
                 "7318d62f0eb4dacc",
-                "7acf26541552eaef"
+                "7acf26541552eaef",
+                "3b25d5abf3efc69e"
             ]
         ]
     },
@@ -853,8 +854,8 @@
         "resendOnRefresh": true,
         "templateScope": "global",
         "className": "",
-        "x": 2850,
-        "y": 200,
+        "x": 2810,
+        "y": 160,
         "wires": [
             []
         ]
@@ -1093,7 +1094,51 @@
         ]
     },
     {
-        "id": "8184efb43378eb4c",
+        "id": "3b25d5abf3efc69e",
+        "type": "ui_chart",
+        "z": "2bbf2f929ba42f47",
+        "name": "",
+        "group": "f0801d461f45c003",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "label": "light history",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 1390,
+        "y": 1320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "49b95922088d7677",
         "type": "global-config",
         "env": [],
         "modules": {
