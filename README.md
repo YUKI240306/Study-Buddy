@@ -5,6 +5,28 @@ A Pomodoro study robot with an alien face. It watches whether you sit at your de
 **Course:** Computer Toolkit (YP0846), Thomas More, 2026
 **Demo video:** https://drive.google.com/file/d/1k3k56fGTvrKZTUdfaZdpeTSmKNPPlkVp/view?usp=sharing
 
+## Tier: 2
+
+**Tier 1**
+- [x] Clear creative concept: a study robot for students that keeps you focused at your desk with enough light
+- [x] At least 2 sensors: ultrasonic distance (HC-SR04) and light (LDR)
+- [x] Outputs that react to the sensor data: RGB LED, buzzer, OLED face, arm servo
+- [x] Arduino sends data over serial (JSON, 4× per second)
+- [x] Node-RED validates incoming messages with a regex; bad messages are dropped, not shown
+- [x] Every sensor in real time with a gauge, plus a chart with the history
+- [x] At least 2 live statistics: light and distance min / avg / max
+- [x] Threshold alert on the dashboard: average turns red, "too dark" / "away" status
+- [x] Raw light value (0–1023) next to % and volts, conversion explained below
+- [x] Clean, commented Arduino code with functions, non-blocking with `millis()`
+
+**Tier 2**
+- [x] 3+ inputs: ultrasonic, LDR and a joystick (not used in class)
+- [x] Two-way: Start / Pause / Stop buttons, focus time dropdown and two sliders change the Arduino
+- [x] Adjustable thresholds from the dashboard: desk distance and darkness threshold
+- [x] Richer statistics: number of threshold events (times you left, times it got dark), time spent above a threshold (time away, % of time too dark), focus score, history of the last sessions, with a reset button
+- [x] 2 dashboard pages: *Mission control* (live + controls + settings) and *Mission report* (statistics)
+- [x] Own HTML/CSS in template nodes: alien space theme and a custom statistics card
+
 ---
 
 ## What it does
@@ -166,7 +188,7 @@ USB serial, **115200 baud**, every message ends with a newline (`\n`).
 
 ## Dashboard and statistics
 
-- **Gauges** for light and distance with deadband filters (only update on a change of 15 for light or 3 cm for distance), plus light in % and volts.
+- **Gauges** for light and distance, and a **chart** with the light history, with deadband filters (only update on a change of 15 for light or 3 cm for distance), plus light in % and volts.
 - **Controls:** Start / Pause / Stop, focus time dropdown, sliders for the desk distance and the darkness threshold. The sliders and dropdown show the real values from the Arduino.
 - **Statistics (Mission report):**
   - this session: focus score (time at the desk / total focus time), time left, time away, times you left, times it got dark, % of time too dark, light and distance min / avg / max (avg turns red when worse than the threshold)
